@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>❤️ Carta para Shtephwis ❤️</title>
+  <style>
+    :root { --bg:#0d3dce; --panel:#02bae8; --text:#fffbdb; --accent:#268bd2; --accent2:#08e275; --gold:#ff0000; }
+    * { box-sizing: border-box; }
+    body {
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg); color: white; min-height: 100vh; display:flex; align-items:center; justify-content:center;
+      padding: 16px;
+    }
+    .app { width: min(920px, 100%); }
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    h1, h2 { margin: 0 0 10px 0; }
+    p { margin: 8px 0; color: var(--text); line-height: 1.35; }
+    .row { display:flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    button {
+      border:0; border-radius: 14px; padding: 12px 14px;
+      color:white; font-weight: 700; cursor:pointer; font-size: 15px;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .b1 { background: var(--accent); }
+    .b2 { background: var(--accent2); }
+    .b3 { background: var(--gold); }
+    .b4 { background: #586e75; }
+    .tiny { font-size: 13px; opacity: 0.85; }
+    .screen { display:none; }
+    .screen.active { display:block; }
+
+    /* “lucecitas” */
+    .titleGlow {
+      font-size: 22px;
+      animation: glow 1.2s infinite alternate;
+    }
+    @keyframes glow {
+      0% { text-shadow: 0 0 0px rgba(255,255,255,0.0); }
+      100% { text-shadow: 0 0 14px rgba(255,255,255,0.35); }
+    }
+
+    /* juego */
+    .gameWrap { display:grid; gap:10px; }
+    canvas {
+      width: 100%; height: 260px; /* escalado visual */
+      background: var(--panel);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      touch-action: manipulation;
+    }
+    .hud { display:flex; justify-content:space-between; gap:10px; flex-wrap: wrap; }
+    .pill {
+      padding: 8px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-weight: 700;
+    }
+        .carouselWrap { position: relative; margin: 12px auto; max-width: 520px; }
+    .carouselTrack { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 10px 30px rgba(0,0,0,0.25); background: rgba(0,0,0,0.2); scrollbar-width: none; }
+    .carouselTrack::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 100%; width: 100%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; }
+    .slide img { width: 100%; max-height: 60vh; object-fit: contain; display: block; }
+    .slideCaption { padding: 10px; font-size: 14px; color: var(--text); text-align: center; background: rgba(0,0,0,0.25); width: 100%; }
+    .navBtn { position: absolute; top: 45%; transform: translateY(-50%); background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.25); color: white; width: 38px; height: 38px; border-radius: 50%; padding: 0; font-size: 18px; z-index: 2; }
+    .navPrev { left: 8px; }
+    .navNext { right: 8px; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.3); padding: 0; }
+    .dot.active { background: var(--accent2); transform: scale(1.25); 
+    }
+
+    .center { text-align:center; }
+.signature {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  font-size: 18 px;
+  opacity: 0.75;
+  color: var(--text);
+  font-style: italic;
+  pointer-events: none;
+}
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+
+      <!-- SCREEN: HOME -->
+      <section id="sHome" class="screen active">
+        <h1 class="titleGlow">❤️ Carta para Shtephwis ❤️</h1>
+        <p class="tiny">❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷</p>
+
+        <div class="row">
+          <button class="b1" id="btnOpen">Apretar aquí ❤️</button>
+          <button class="b4" id="btnMusic">▶️ Música</button>
+        </div>
+
+        <p id="homeMsg"></p>
+        <p id="homeFrom"></p>
+
+        <div class="row" id="homeActions" style="display:none;">
+          <button class="b2" id="btnNext">Abrir Carta 💌</button>
+          <button class="b3" id="btnPesebre">Ver unas fotos ❤️💜🩷</button>
+        </div>
+
+        <p class="tiny" style="margin-top:14px;">
+          ❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷
+        </p>
+      </section>
+
+      <!-- SCREEN: NEXT -->
+      <section id="sNext" class="screen">
+        <h2>❤️ Carta ❤️</h2>
+        <p class="center">
+          Muchas gracias por todo tu cariño, hermosura, gentileza, y por todo lo que haces por mí ❤️<br>
+          Me haces tan feliz ❤️❤️❤️<br><br>
+          Muchas gracias mi Shtephwis regalón y querido ❤️❤️❤️<br>
+          Te quiero mucho mucho mucho uwu❤️💜🩷<br>
+          (Yyyy... press play game nwn❤️)
+        </p>
+        <div class="row">
+          <button class="b4" data-go="sHome">Return</button>
+          <button class="b2" data-go="sContext">Play Game 🎮</button>
+        </div>
+      </section>
+
+      <!-- SCREEN: CONTEXT -->
+      <section id="sContext" class="screen">
+        <h2>Caminata Shtephwis y Amawis ❤️❤️</h2>
+        <p class="center">
+          Shtephwis y Amawis caminan juntos<br>
+          Mientras avanzan...<br><br>
+          Aparencen unos obstáculos!!<br><br>
+          Hay que saltar los obstáculos haciendo tap en la pantalla <br><br>
+          Después de saltar hay una sorpresa<br><br>
+          ¡Ayuda a Shtephwis y Amawis saltando! 🎮
+        </p>
+        <div class="row">
+          <button class="b4" data-go="sHome">Return</button>
+          <button class="b2" id="btnStartGame">🎮 Press Play 🎮</button>
+        </div>
+      </section>
+
+      <!-- SCREEN: GAME -->
+      <section id="sGame" class="screen">
+        <div class="hud">
+          <div class="pill" id="hudScore">Points: 0</div>
+          <div class="pill" id="hudBest">Best: 0</div>
+          <div class="pill">Tap / Space = Jump</div>
+        </div>
+
+        <div class="gameWrap">
+          <canvas id="game" width="900" height="260"></canvas>
+          <div class="row">
+            <button class="b4" data-go="sHome" id="btnExitGame">Exit Game</button>
+            <button class="b2" id="btnRetry" style="display:none;">🔄 Retry</button>
+            <button class="b3" id="btnGoPhotos" style="display:none;">✨ View pictures ❤️💜🩷</button>
+          </div>
+          <p class="tiny center" id="gameHint"> Press screen to jump ❤️❤️❤️</p>
+        </div>
+      </section>
+
+
+      <!-- SCREEN: Photos -->
+      <section id="sPhotos" class="screen">
+        <h2 class="center">❤️ Te quiero mucho ❤️</h2>
+        <p class="center tiny" id="photoCounter">Feliz 1 mes aniversario 😻❤️💜🩷</p>
+        <div class="carouselWrap">
+          <button class="navBtn navPrev" id="btnPrevPhoto">❮</button>
+          <div class="carouselTrack" id="carouselTrack"></div>
+          <button class="navBtn navNext" id="btnNextPhoto">❯</button>
+        </div>
+        <div class="dots" id="carouselDots"></div>
+        <p class="center tiny" style="margin-top:12px;">Feliz 1 mes aniversario 😻❤️💜🩷</p>
+        <div class="row">
+          <button class="b4" data-go="sHome" id="btnBackFromPesebre">Return</button>
+        </div>
+      </section>
+
+
+    </div>
+  </div>
+
+  <!-- AUDIO (usa tus archivos locales) -->
+  <audio id="audioMain" src="Molchat Doma - Судно (Борис Рижий).mp3" preload="auto" loop></audio>
+  <audio id="audioPesebre" src="Julieta Venegas - Eres para mí.mp3" preload="auto" loop></audio>
+
+  <script>
+    // --- simple router ---
+    const screens = ["sHome","sNext","sContext","sGame","sPhotos"];
+    const $ = (id) => document.getElementById(id);
+
+    function go(id) {
+      screens.forEach(s => $(s).classList.remove("active"));
+      $(id).classList.add("active");
+    }
+    document.querySelectorAll("[data-go]").forEach(btn => {
+      btn.addEventListener("click", () => go(btn.dataset.go));
+    });
+
+    // --- card open flow ---
+    const homeMsg = $("homeMsg");
+    const homeFrom = $("homeFrom");
+    const homeActions = $("homeActions");
+
+    $("btnOpen").addEventListener("click", () => {
+      homeMsg.textContent = "❤️💜🩷Feliz 1 mes de aniversario ❤️💜🩷";
+      homeFrom.textContent = "❤️❤️❤️Para: Mi Shtephwis regalón ❤️❤️❤️";
+      homeActions.style.display = "flex";
+    });
+
+    $("btnNext").addEventListener("click", () => go("sNext"));
+    $("btnPesebre").addEventListener("click", () => {
+      switchToPesebreMusic();
+      go("sPhotos");
+    });
+
+    // --- music control (mobile-friendly: user gesture) ---
+    const audioMain = $("audioMain");
+    const audioPesebre = $("audioPesebre");
+    let musicOn = false;
+    let current = "main"; // "main" | "pesebre"
+
+    function stopAll() {
+      audioMain.pause(); audioMain.currentTime = 0;
+      audioPesebre.pause(); audioPesebre.currentTime = 0;
+    }
+    function playMain() {
+      current = "main";
+      audioPesebre.pause();
+      audioMain.play().catch(()=>{});
+    }
+    function playPesebre() {
+      current = "pesebre";
+      audioMain.pause();
+      audioPesebre.play().catch(()=>{});
+    }
+    function switchToPesebreMusic() {
+      if (!musicOn) return;
+      playPesebre();
+    }
+    function switchToMainMusic() {
+      if (!musicOn) return;
+      playMain();
+    }
+
+    $("btnMusic").addEventListener("click", async () => {
+      musicOn = !musicOn;
+      $("btnMusic").textContent = musicOn ? "⏸️ Música" : "▶️ Música";
+      if (!musicOn) { stopAll(); return; }
+      // reproduce según pantalla
+      if ($("sPhotos").classList.contains("active")) playPesebre();
+      else playMain();
+    });
+
+    $("btnBackFromPesebre").addEventListener("click", () => {
+      switchToMainMusic();
+      go("sHome");
+    });
+
+    // cuando vas al juego/contexto/next/home, música principal
+    ["sHome","sNext","sContext","sGame"].forEach(id=>{
+      const obs = new MutationObserver(()=>{
+        if ($(id).classList.contains("active")) switchToMainMusic();
+      });
+      obs.observe($(id), { attributes:true, attributeFilter:["class"] });
+    });
+
+    // --- game (tap to jump) ---
+    const canvas = $("game");
+    const ctx = canvas.getContext("2d");
+
+    const hudScore = $("hudScore");
+    const hudBest = $("hudBest");
+    let best = 0;
+
+    // game state
+    let running = false;
+    let gameOver = false;
+    let score = 0;
+
+    // player
+    const player = { x: 90, y: 0, w: 40, h: 40, vy: 0, onGround: true };
+    // obstacle
+    const obs = { x: 900, y: 0, w: 40, h: 40, speed: 9 };
+
+    const groundY = 205;
+
+    function resetGame() {
+      score = 0;
+      gameOver = false;
+      player.y = groundY - player.h;
+      player.vy = 0;
+      player.onGround = true;
+      obs.x = 900;
+      obs.speed = 9;
+      hudScore.textContent = `Points: ${score}`;
+      $("btnRetry").style.display = "none";
+      $("btnGoPhotos").style.display = "none";
+      $("gameHint").textContent = "Press screen to jump ❤️💜🩷";
+    }
+
+    function jump() {
+      if (!running) return;
+      if (gameOver) return;
+      if (player.onGround) {
+        player.vy = -14;
+        player.onGround = false;
+      }
+    }
+
+    function collide(a, b) {
+      return (a.x < b.x + b.w &&
+              a.x + a.w > b.x &&
+              a.y < b.y + b.h &&
+              a.y + a.h > b.y);
+    }
+
+    function draw() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      // ground
+      ctx.strokeStyle = "rgba(255,255,255,0.8)";
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(canvas.width, groundY);
+      ctx.stroke();
+
+      // player (emoji)
+      ctx.font = "48px system-ui, Apple Color Emoji, Segoe UI Emoji";
+      ctx.fillText("😻🐈", player.x - 10, player.y + 32);
+
+      // obstacle (bush)
+      ctx.font = "28px system-ui, Apple Color Emoji, Segoe UI Emoji";
+      ctx.fillText("🚧⛔", obs.x - 8, obs.y + 18);
+
+      // overlay game over
+      if (gameOver) {
+        ctx.fillStyle = "rgba(0,0,0,0.35)";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = "white";
+        ctx.font = "bold 28px system-ui";
+        ctx.textAlign = "center";
+        ctx.fillText("🐱 Game... over? 🐈", canvas.width/2, 110);
+        ctx.font = "bold 20px system-ui";
+        ctx.fillText(`Points: ${score}`, canvas.width/2, 145);
+        ctx.textAlign = "start";
+      }
+    }
+
+    function tick() {
+      if (!running) return;
+
+      // physics
+      player.vy += 0.6; // gravity
+      player.y += player.vy;
+
+      if (player.y >= groundY - player.h) {
+        player.y = groundY - player.h;
+        player.vy = 0;
+        player.onGround = true;
+      }
+
+      // obstacle move
+      obs.x -= obs.speed;
+      if (obs.x + obs.w < 0) {
+        obs.x = canvas.width + 60;
+        score += 1;
+        if (score > best) best = score;
+        hudScore.textContent = `Points: ${score}`;
+        hudBest.textContent = `Best: ${best}`;
+        // tiny difficulty ramp
+        if (score % 2 === 0) obs.speed += 0.9;
+      }
+
+      // collision box (rough)
+      const pBox = { x: player.x, y: player.y, w: 55, h: 40 };
+      const oBox = { x: obs.x, y: obs.y, w: 55, h: 35 };
+
+      if (!gameOver && collide(pBox, oBox)) {
+        gameOver = true;
+        $("btnRetry").style.display = "inline-block";
+        $("btnGoPhotos").style.display = "inline-block";
+        $("gameHint").textContent = "Press Retry or View Surprise ❤️💜🩷";
+      }
+
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    function startGame() {
+      go("sGame");
+      resetGame();
+
+      // init obstacle y
+      obs.y = groundY - 35;
+      running = true;
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    $("btnStartGame").addEventListener("click", startGame);
+    $("btnExitGame").addEventListener("click", () => { running = false; go("sHome"); });
+    $("btnRetry").addEventListener("click", () => { resetGame(); });
+    $("btnGoPhotos").addEventListener("click", () => {
+      running = false;
+      switchToPesebreMusic();
+      go("sPhotos");
+    });
+
+    // tap to jump (mobile) + click
+    canvas.addEventListener("pointerdown", (e) => { e.preventDefault(); jump(); });
+    // keyboard (desktop)
+    window.addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); jump(); } });
+
+    // start positions
+    resetGame();
+    hudBest.textContent = `Mejor: ${best}`;
+
+    // --- CAROUSEL ---
+    const photos = [
+      { src: "stephi amari piernas.jpg", caption: "Feliz 1 mes aniversario 😻❤️💜🩷" },
+      { src: "stephi amari caritas.jpg", caption: "Me haces muy feliz ❤️💜🩷" },
+      { src: "stephi acostado.jpg", caption: "Te quiero muchísimo mi Shtephwis regalón uwu ❤️💜🩷" }
+    ];
+
+    const track = $("carouselTrack"), dots = $("carouselDots"), counter = $("photoCounter");
+    let slideIdx = 0;
+
+    photos.forEach((p, i) => {
+      track.innerHTML += `<div class="slide"><img src="${p.src}">${p.caption ? `<div class="slideCaption">${p.caption}</div>` : ""}</div>`;
+      const dot = document.createElement("button");
+      dot.className = "dot" + (i === 0 ? " active" : "");
+      dot.onclick = () => moveSlide(i);
+      dots.appendChild(dot);
+    });
+
+    function syncUI(i) {
+      slideIdx = i;
+      counter.textContent = `Fotos ❤️ (${i + 1} / ${photos.length})`;
+      dots.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("active", idx === i));
+    }
+
+    function moveSlide(i) {
+      const next = (i + photos.length) % photos.length;
+      track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+      syncUI(next);
+    }
+
+    track.addEventListener("scroll", () => {
+      if (track.clientWidth > 0) syncUI(Math.round(track.scrollLeft / track.clientWidth));
+    });
+    $("btnPrevPhoto").onclick = () => moveSlide(slideIdx - 1);
+    $("btnNextPhoto").onclick = () => moveSlide(slideIdx + 1);
+    syncUI(0);
+
+    </script>
+
+  <!-- Firma -->
+  <div class="signature">❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷 Shtephwis y Amawis ❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷❤️💜🩷❤️💜</div>
+
+</body>
+
+</html>
